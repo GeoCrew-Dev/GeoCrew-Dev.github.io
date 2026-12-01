@@ -48,6 +48,7 @@ title: 同勘 GeoCrew
 2. [安装说明](install/)：各品牌手机怎么允许安装。
 3. 用户手册：在主仓库的 [`manual/`](https://github.com/GeoCrew-Dev/GeoCrew/tree/main/manual) 目录里。
 4. 一个组一起用：[自己架服务器](server.md)。
+5. 装之前想问的：[常见问题](faq.md)。
 
 ## 手机要求
 
