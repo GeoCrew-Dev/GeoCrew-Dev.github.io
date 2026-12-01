@@ -173,7 +173,7 @@ geocrew-server -data /var/lib/geocrew admin backup /backups/geocrew-$(date +%F).
 | `-backup-keep` | `GEOCREW_BACKUP_KEEP` | `7` | 定时备份留最近几份，至少 1 |
 | `-log-level` | `GEOCREW_LOG_LEVEL` | `info` | 日志详细程度：`debug`、`info`、`warn`、`error`。查问题时改成 `debug` |
 | `-update-check` | `GEOCREW_UPDATE_CHECK` | `true` | 每天查一次有没有新版本，有就写进日志 |
-| `-join-per-minute` | `GEOCREW_JOIN_PER_MINUTE` | `10` | 同一个来源地址每分钟最多试几次建团队、加入。一个组在同一个 Wi-Fi 后面一起加入时，有人看到「试得太频繁了，过一分钟再试」时，等一分钟再试，或者调大 |
+| `-join-per-minute` | `GEOCREW_JOIN_PER_MINUTE` | `10` | 同一个来源地址每分钟最多试几次建团队、加入。手机加入一次要算两次（先看一眼邀请码，再加入），默认的 10 次一分钟大约够 5 个人。一个组在同一个 Wi-Fi 后面一起加入时，有人看到「试得太频繁了，过一分钟再试」时，等一分钟再试，或者调大。网页端登录也算在里面 |
 | `-log-format` | `GEOCREW_LOG_FORMAT` | `text` | 日志格式：`text` 给人看，`json` 给日志系统收 |
 | `-metrics-addr` | `GEOCREW_METRICS_ADDR` | 空 | 在这个地址（比如 `127.0.0.1:9180`）开 `/metrics` 给监控用。团队数这些现在只数旧版的工作组，和管理页一样 |
 | `-push` | `GEOCREW_PUSH` | `true` | 给登记了推送地址的手机发通知（UnifiedPush）。现在只有旧版同勘登记，新版手机上没有推送 |
