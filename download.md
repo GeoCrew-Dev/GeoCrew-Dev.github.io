@@ -49,7 +49,7 @@ title: 下载
   shasum -a 256 geocrew-android-0.1.0.apk
   ```
 
-  把显示的哈希和 `SHA256SUMS` 里同名那一行比一下，一样就对了。新一点的 macOS 也带 `sha256sum`，能用的话照 Linux 的做法。
+  把显示的哈希和 `SHA256SUMS` 里同名那一行比一下，一样就对了。
 
 - Windows（PowerShell）：
 
