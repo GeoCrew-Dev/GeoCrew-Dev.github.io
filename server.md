@@ -192,6 +192,7 @@ geocrew-server -data /var/lib/geocrew admin backup /backups/geocrew-$(date +%F).
 | `-log-format` | `GEOCREW_LOG_FORMAT` | `text` | 日志格式：`text` 给人看，`json` 给日志系统收 |
 | `-metrics-addr` | `GEOCREW_METRICS_ADDR` | 空 | 在这个地址（比如 `127.0.0.1:9180`）开 `/metrics` 给监控用。团队数这些现在只数旧版的工作组，和管理页一样 |
 | `-push` | `GEOCREW_PUSH` | `true` | 给登记了推送地址的手机发通知（UnifiedPush）。现在只有旧版同勘登记，新版手机上没有推送 |
+| `-push-allow-private` | `GEOCREW_PUSH_ALLOW_PRIVATE` | `false` | 允许推送地址在内网、本机或用 http。手机用的推送分发器和服务器在同一个局域网里时才打开；默认只往公网的 https 地址发，免得服务器被拿来探内网 |
 | `-version` | 无 | | 打印版本号就退出，更新前后用来确认 |
 | `-admin-addr`、`-admin-token` | `GEOCREW_ADMIN_ADDR`、`GEOCREW_ADMIN_TOKEN` | 空 | 管理页的地址和令牌，见上面"管理页" |
 | `-update-url` | `GEOCREW_UPDATE_URL` | GitHub 的发布列表 | 查新版本的地址。自己做镜像或改了代码另发布时才改 |
