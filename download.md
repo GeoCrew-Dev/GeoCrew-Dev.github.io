@@ -35,13 +35,21 @@ title: 下载
 
 在电脑上，把 APK 和 `SHA256SUMS` 放在同一个文件夹里：
 
-- Linux、macOS：
+- Linux：
 
   ```
   sha256sum -c SHA256SUMS --ignore-missing
   ```
 
   显示 `OK` 就对了。
+
+- macOS（终端）：
+
+  ```
+  shasum -a 256 geocrew-android-0.1.0.apk
+  ```
+
+  把显示的哈希和 `SHA256SUMS` 里同名那一行比一下，一样就对了。新一点的 macOS 也带 `sha256sum`，能用的话照 Linux 的做法。
 
 - Windows（PowerShell）：
 
