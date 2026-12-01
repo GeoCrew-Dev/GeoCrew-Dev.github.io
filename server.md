@@ -178,6 +178,10 @@ geocrew-server -data /var/lib/geocrew admin backup /backups/geocrew-$(date +%F).
 | `-metrics-addr` | `GEOCREW_METRICS_ADDR` | 空 | 在这个地址（比如 `127.0.0.1:9180`）开 `/metrics` 给监控用。团队数这些现在只数旧版的工作组，和管理页一样 |
 | `-push` | `GEOCREW_PUSH` | `true` | 给登记了推送地址的手机发通知（UnifiedPush）。现在只有旧版同勘登记，新版手机上没有推送 |
 | `-version` | 无 | | 打印版本号就退出，更新前后用来确认 |
+| `-admin-addr`、`-admin-token` | `GEOCREW_ADMIN_ADDR`、`GEOCREW_ADMIN_TOKEN` | 空 | 管理页的地址和令牌，见上面"管理页" |
+| `-update-url` | `GEOCREW_UPDATE_URL` | GitHub 的发布列表 | 查新版本的地址。自己做镜像或改了代码另发布时才改 |
+| `-lan-only` | `GEOCREW_LAN_ONLY` | `false` | 只回答本机和局域网地址来的请求。放在只给内网用的机器上时可以打开 |
+| `-healthcheck` | 无 | | 看一下某个地址上的服务器活着没有就退出。Docker 镜像自己用它做健康检查，一般不用管 |
 
 全部设置见 [`server/README.md`](https://github.com/GeoCrew-Dev/GeoCrew/blob/main/server/README.md) 的"配置"一节。
 
