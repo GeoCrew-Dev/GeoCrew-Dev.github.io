@@ -33,6 +33,10 @@ title: 常见问题
 
 能。工程是 GeoPackage，QGIS、ArcGIS 能直接打开（拷一份再打开，不要直接改手机上正在用的那份）。也能导入 Shapefile、KML、GPX、GeoJSON、GeoPackage，导出 GeoPackage、Shapefile、KML/KMZ、GeoJSON、CSV、Excel、GPX、DXF。
 
+## 微信里收到的 KML、Shapefile 怎么导进来？
+
+点文件，选"用其他应用打开"或"分享"，选同勘。文件拷进 `GeoCrew` 文件夹下的 `导入/`，同勘的文件管理器打开那里，点文件就能导入工程。Shapefile 最好让对方打成 zip 再发。这一步还只在模拟器上试过，详见用户手册第 8 章。
+
 ## 坐标会加偏吗？
 
 不会。同勘存的是真实坐标，不做 GCJ-02 那种加偏。
