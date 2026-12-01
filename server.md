@@ -168,6 +168,11 @@ geocrew-server -data /var/lib/geocrew admin backup /backups/geocrew-$(date +%F).
 | `-database` | `GEOCREW_DATABASE_URL` | 空 | 想用 PostgreSQL 时填连接地址，一般不用 |
 | `-ai-allow-private` | `GEOCREW_AI_ALLOW_PRIVATE` | `false` | 团队的 AI 模型服务在局域网或这台机器上（比如自己跑的模型）时打开，也允许 `http://` 地址。默认只连公网上的 `https://` 地址 |
 | `-trust-proxy` | `GEOCREW_TRUST_PROXY` | `false` | 放在反向代理后面时打开，限流才按真正的来源地址算 |
+| `-tls-cert`、`-tls-key` | `GEOCREW_TLS_CERT`、`GEOCREW_TLS_KEY` | 空 | `-tls files` 时的证书链和私钥（PEM 文件）。两个都要填，否则服务器不启动 |
+| `-backup-every` | `GEOCREW_BACKUP_EVERY` | `24h` | 定时备份隔多久一次，至少 `10m`。只在填了 `-backup-dir` 时有用 |
+| `-backup-keep` | `GEOCREW_BACKUP_KEEP` | `7` | 定时备份留最近几份，至少 1 |
+| `-log-level` | `GEOCREW_LOG_LEVEL` | `info` | 日志详细程度：`debug`、`info`、`warn`、`error`。查问题时改成 `debug` |
+| `-update-check` | `GEOCREW_UPDATE_CHECK` | `true` | 每天查一次有没有新版本，有就写进日志 |
 
 全部设置见 [`server/README.md`](https://github.com/GeoCrew-Dev/GeoCrew/blob/main/server/README.md) 的"配置"一节。
 
