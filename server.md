@@ -116,7 +116,7 @@ docker compose logs geocrew | grep fingerprint
 geocrew-server -data /var/lib/geocrew admin backup /backups/geocrew-$(date +%F).db
 ```
 
-服务运行时也能备份。附件在数据目录的 `files/` 下，用 `rsync` 之类的工具增量复制。也可以设 `GEOCREW_BACKUP_DIR` 让服务器每天自动备份一份。
+服务运行时也能备份。附件在数据目录的 `files/` 下，用 `rsync` 之类的工具增量复制。每个团队目录下的 `.uploads/` 是还没传完的附件，不用备份，可以加 `--exclude=.uploads/` 跳过；自动备份现在也会把它复制过去，备份目录里的 `.uploads/` 可以手动删掉。也可以设 `GEOCREW_BACKUP_DIR` 让服务器每天自动备份一份。
 
 ## 从备份恢复
 
