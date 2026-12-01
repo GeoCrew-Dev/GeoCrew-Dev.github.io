@@ -162,10 +162,12 @@ geocrew-server -data /var/lib/geocrew admin backup /backups/geocrew-$(date +%F).
 | `-data` | `GEOCREW_DATA_DIR` | `./data` | 数据库和附件放哪 |
 | `-tls` | `GEOCREW_TLS` | `self` | `self` 自签证书，`files` 用证书文件，`off` 明文（只在反向代理后面用） |
 | `-name` | `GEOCREW_NAME` | `GeoCrew Server` | 服务器显示的名字 |
-| `-max-upload-mb` | `GEOCREW_MAX_UPLOAD_MB` | `32` | 单个附件最大多少 MB |
+| `-max-upload-mb` | `GEOCREW_MAX_UPLOAD_MB` | `32` | 单个附件最大多少 MB。只管旧版的工作组；手机上的团队一个文件固定最多 1 GB，这个参数管不到 |
 | `-disable-create` | `GEOCREW_DISABLE_CREATE` | `false` | 自己的组建好以后打开，别人就不能在你的服务器上建新团队 |
 | `-backup-dir` | `GEOCREW_BACKUP_DIR` | 空 | 定时备份放到哪 |
 | `-database` | `GEOCREW_DATABASE_URL` | 空 | 想用 PostgreSQL 时填连接地址，一般不用 |
+| `-ai-allow-private` | `GEOCREW_AI_ALLOW_PRIVATE` | `false` | 团队的 AI 模型服务在局域网或这台机器上（比如自己跑的模型）时打开，也允许 `http://` 地址。默认只连公网上的 `https://` 地址 |
+| `-trust-proxy` | `GEOCREW_TRUST_PROXY` | `false` | 放在反向代理后面时打开，限流才按真正的来源地址算 |
 
 全部设置见 [`server/README.md`](https://github.com/GeoCrew-Dev/GeoCrew/blob/main/server/README.md) 的"配置"一节。
 
