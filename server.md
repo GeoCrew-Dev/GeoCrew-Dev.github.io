@@ -1,0 +1,138 @@
+---
+title: 自己架服务器
+---
+
+# 自己架服务器
+
+一个组要共用工程，需要一台大家都能连上的服务器。同勘的服务器程序是开源的，单位或组长可以自己架，数据只在自己的服务器上。
+
+这一页写给组长或管服务器的人。详细说明在主仓库的 [`server/README.md`](https://github.com/GeoCrew-Dev/GeoCrew/blob/main/server/README.md)。
+
+> 没有网、没有服务器的野外，组长的手机可以临时当服务器，不用架，见手册里的"局域网工作区"。
+
+## 要准备什么
+
+- 一台 Linux 服务器，组员的手机能连上它（公网 IP、单位内网，或者有域名都行）。
+- 防火墙放开服务器用的端口，默认 8080。
+- 服务器程序只有一个文件，数据存在一个 SQLite 数据库文件和一个附件目录里，不需要另装数据库。
+
+## 最简单的办法：Docker
+
+服务器上装好 Docker 以后：
+
+```bash
+git clone https://github.com/GeoCrew-Dev/GeoCrew.git
+cd GeoCrew/server
+docker compose up -d
+```
+
+还没有发布过服务器版本时，镜像拉不下来，改用 `docker compose up -d --build` 在本机编译。
+
+确认它在运行：
+
+```bash
+curl -k https://localhost:8080/api/v1/info
+```
+
+看服务器的身份码（组员加入时要核对）：
+
+```bash
+docker compose logs geocrew | grep fingerprint
+```
+
+日志里 `fingerprint=` 后面那串就是。
+
+数据在 Docker 卷 `geocrew-data` 里。
+
+## 不用 Docker
+
+1. 到[发布页](https://github.com/GeoCrew-Dev/GeoCrew/releases)找以 `server-v` 开头的版本，下载对应系统的程序，比如 `geocrew-server-linux-amd64`，和同一版本的 `SHA256SUMS`。
+2. 核对：
+
+   ```bash
+   sha256sum -c SHA256SUMS --ignore-missing
+   ```
+
+3. 装好并启动：
+
+   ```bash
+   chmod +x geocrew-server-linux-amd64
+   mv geocrew-server-linux-amd64 /usr/local/bin/geocrew-server
+   geocrew-server -addr :8080 -data /var/lib/geocrew
+   ```
+
+提供的版本有 Linux（amd64、arm64）、macOS（amd64、arm64）、Windows（amd64），没有 32 位的。长期运行建议用 systemd 托管。
+
+**现在还没有发布过服务器版本**，发布页上暂时下不到，可以用 Docker 的 `--build`，或者自己用 Go 编译（`go build -o geocrew-server ./cmd/geocrew-server`）。
+
+## HTTPS 和服务器身份码
+
+手机只用 HTTPS 连服务器。
+
+- **默认**：服务器第一次启动时自己生成一个证书，放在数据目录的 `tls/` 里，启动日志打印它的身份码（`fingerprint=…`）。手机第一次连时核对这个身份码，以后只认它。不需要域名，也不需要买证书；服务器 IP 变了，手机上改地址就行。
+- **有域名的**：可以在前面放 Caddy 这类反向代理，自动申请证书；服务器改成 `GEOCREW_TLS=off`，再设 `GEOCREW_TRUST_PROXY=true`。
+- **已有证书文件的**：设 `GEOCREW_TLS=files`，再用 `GEOCREW_TLS_CERT`、`GEOCREW_TLS_KEY` 指定证书和私钥。
+
+**备份数据目录时，`tls/` 一定要一起备份。** 它丢了，服务器会生成新证书，身份码就变了，所有手机都会提示「服务器的身份码变了」，要重新核对。
+
+## 手机怎么连
+
+组长：
+
+1. 在手机上打开要共享的工程，进「团队」页，点「共享给团队」。
+2. 「服务器地址」填 `https://服务器的IP或域名:8080`（用反向代理的，填域名，不用写端口）。
+3. 填团队名称、昵称，选团队类型，点「共享」。
+4. 核对屏幕上的服务器身份码和日志里的一样，点「和组长给的一样」。
+
+组员：
+
+1. 向组长要服务器地址、邀请码和服务器身份码。
+2. 在主页右上角点「加入团队」，填好后点「加入」。
+3. 核对服务器身份码。
+
+详细步骤见用户手册的"团队协作"一章。
+
+## 版本要一致
+
+正式版 1.0 之前，服务器和每个人手机上的同勘要用同一个"主.次"版本，比如 0.3.x 的手机配 0.3.x 的服务器。升级时先升服务器，再让每个人的手机升到同一个版本。版本对不上时，手机团队页会提示「请全组升级到同一版本」。
+
+## 更新服务器
+
+- **Docker**：
+
+  ```bash
+  docker compose pull && docker compose up -d
+  ```
+
+- **单文件部署**：运行 `geocrew-server -data /var/lib/geocrew admin update apply`。它会下载、核对，先备份数据库并在副本上试升级，失败就不换；新版本启动后一分钟内不正常，会自动换回旧版本。命令行更新后要自己重启服务（比如 `systemctl restart geocrew-server`）。
+
+服务器每天查一次有没有新版本，有就在日志里提示一行，不会自己替换自己。
+
+## 备份
+
+```bash
+geocrew-server -data /var/lib/geocrew admin backup /backups/geocrew-$(date +%F).db
+```
+
+服务运行时也能备份。附件在数据目录的 `files/` 下，用 `rsync` 之类的工具增量复制。也可以设 `GEOCREW_BACKUP_DIR` 让服务器每天自动备份一份。
+
+## 常用设置
+
+命令行参数优先于环境变量。最常用的几个：
+
+| 参数 | 环境变量 | 默认 | 说明 |
+|---|---|---|---|
+| `-addr` | `GEOCREW_ADDR` | `:8080` | 监听地址 |
+| `-data` | `GEOCREW_DATA_DIR` | `./data` | 数据库和附件放哪 |
+| `-tls` | `GEOCREW_TLS` | `self` | `self` 自签证书，`files` 用证书文件，`off` 明文（只在反向代理后面用） |
+| `-name` | `GEOCREW_NAME` | `GeoCrew Server` | 服务器显示的名字 |
+| `-max-upload-mb` | `GEOCREW_MAX_UPLOAD_MB` | `32` | 单个附件最大多少 MB |
+| `-disable-create` | `GEOCREW_DISABLE_CREATE` | `false` | 自己的组建好以后打开，别人就不能在你的服务器上建新团队 |
+| `-backup-dir` | `GEOCREW_BACKUP_DIR` | 空 | 定时备份放到哪 |
+| `-database` | `GEOCREW_DATABASE_URL` | 空 | 想用 PostgreSQL 时填连接地址，一般不用 |
+
+全部设置见 [`server/README.md`](https://github.com/GeoCrew-Dev/GeoCrew/blob/main/server/README.md) 的"配置"一节。
+
+## 协议是公开的
+
+手机和服务器之间说的协议写在主仓库的 [`protocol/`](https://github.com/GeoCrew-Dev/GeoCrew/tree/main/protocol) 里，任何人都可以照着写自己的服务器或客户端。
