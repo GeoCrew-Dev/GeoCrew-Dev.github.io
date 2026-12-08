@@ -159,13 +159,20 @@ geocrew-server -data /var/lib/geocrew admin backup /backups/geocrew-$(date +%F).
 
 **管理页能替换服务器程序，只让它听本机，不要通过反向代理放到公网上。**
 
-现在的概览只数旧版（协议 v0）的工作组，手机上共享、加入的团队不在里面，所以看到 0 个团队不代表数据没传上来。（要不要改已经列给负责人定。）
+概览里旧版（协议 v0）的工作组和手机上共享、加入的团队都算在内。
 
-## 管理命令只管旧版的工作组
+## 管理命令
 
-服务器程序带的 `admin` 命令（列出工作组、换邀请码、改角色、移出成员、归档、删除等）现在只认旧版（协议 v0）的工作组。手机上共享、加入的团队不在 `admin workspaces` 的列表里，这些命令也改不了它们。`admin backup` 不受影响，备份的是整个数据库，包括所有团队。（对过代码；要不要加新版团队的命令，已经列给负责人定。）
+服务器程序带的 `admin` 命令分两套。`admin workspaces`、`invite`、`role`、`revoke` 这些只管旧版（协议 v0）的工作组；手机上共享、加入的团队用下面几条：
 
-所以组长丢了手机，管服务器的人现在也没法把组长转给别人。提醒组长换手机前先在团队页「换手机」。
+```bash
+geocrew-server -data /var/lib/geocrew admin teams                  # 列出团队
+geocrew-server -data /var/lib/geocrew admin team-members 5b2e      # 团队现在的成员
+geocrew-server -data /var/lib/geocrew admin team-leader 5b2e 9d40  # 把组长转给这个成员
+geocrew-server -data /var/lib/geocrew admin team-reopen 5b2e       # 重新打开已解散的团队
+```
+
+团队和成员可以只写 ID 的开头几位。组长丢了手机、没来得及在团队页「换手机」时，先 `team-members` 找到要接手的队友，再 `team-leader` 把组长转给这个人。`team-reopen` 打开组长在手机上解散的团队后，组长还是原来那个人，可那台手机已经退出了团队，所以接着用 `team-leader` 把组长转给还在用的队友。`admin backup` 备份的是整个数据库，旧版工作组和团队都在里面。
 
 ## 常用设置
 

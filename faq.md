@@ -37,7 +37,7 @@ title: 常见问题
 
 能。工程是 GeoPackage，QGIS、ArcGIS 能直接打开（拷一份再打开，不要直接改手机上正在用的那份）。也能导入 Shapefile、KML、GPX、GeoJSON、GeoPackage，导出 GeoPackage、Shapefile、KML/KMZ、GeoJSON、CSV、Excel、GPX、DXF。
 
-Shapefile 的中文编码要注意：同勘导出的是 UTF-8（带 `.cpg`），只认 GBK 的老软件会乱码；反过来，别人给的 GBK Shapefile 没带 `.cpg` 的，导进同勘中文也会乱码，现在还不能选编码。这两种情况都可以先在电脑上用 QGIS 转一下，步骤见用户手册第 8 章。
+Shapefile 的中文编码：同勘默认导出 UTF-8（带 `.cpg`），给只认 GBK 的老软件时，导出格式选「Shapefile（GBK 编码，给较老的国内软件）」。别人给的 GBK Shapefile 没带 `.cpg` 的，同勘会自己认出来。还是乱码的，见用户手册第 8 章。
 
 ## 微信里收到的 KML、Shapefile 怎么导进来？
 
